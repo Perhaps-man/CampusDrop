@@ -8,4 +8,4 @@
 | [@noble/hashes](https://github.com/paulmillr/noble-hashes) | [MIT](https://github.com/paulmillr/noble-hashes/blob/main/LICENSE) | 作为 npm 依赖提供增量 SHA-256。发送端和接收端分别更新摘要，并通过 `end` 与 `ack` 交换结果。 |
 | [Pion TURN · TCP 示例](https://github.com/pion/turn/blob/v5.1.3/examples/turn-server/tcp/main.go) | [MIT](licenses/pion-turn-MIT.txt) | 将示例改为仅监听回环地址、仅向回环地址转发的单机 TURN 服务，用于浏览器中继实验。 |
 
-构建与 UI 依赖包括 Vue、Vite、sirv 和 Lucide，精确版本见 `package-lock.json`。保留上游许可证，课程报告引用时可直接使用上表的固定源码链接及复用范围。
+构建与 UI 依赖包括 Vue、Vite 和 sirv，精确版本见 `package-lock.json`。保留上游许可证，课程报告引用时可直接使用上表的固定源码链接及复用范围。
