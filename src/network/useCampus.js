@@ -66,10 +66,11 @@ export function useCampus() {
     session = message.session
     role.value = message.initiator ? '发起端' : '应答端'
     stage.value = 'negotiating'
+    error.value = ''
     const isCurrent = () => session === message.session
     log('room', `对端已加入 · 本机为${role.value}`)
     deadline = setTimeout(() => {
-      if (isCurrent()) failPeer('ICE 协商超时。请重新加入房间后重试。')
+      if (isCurrent()) failPeer(peer?.iceFailure() ?? 'ICE 协商超时。请重新加入房间后重试。')
     }, 25_000)
 
     config.then(({ iceServers, iceTransportPolicy }) => {
@@ -101,7 +102,7 @@ export function useCampus() {
           })
         },
         onState: (state) => {
-          if (state === 'failed') failPeer('ICE 连接失败。请检查网络或配置 TURN。')
+          if (state === 'failed') failPeer(peer?.iceFailure() ?? 'ICE 连接失败。请重新加入房间后重试。')
           else if (state === 'disconnected' && stage.value === 'open') {
             stage.value = 'interrupted'
             log('ice', '连接暂时中断')
